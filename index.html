@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique Showcase | Godwin Tech</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background: #f0f2f5; color: #333; }
+        .header { background: #0044cc; color: white; padding: 40px 20px; text-align: center; }
+        .container { max-width: 900px; margin: -30px auto 40px; padding: 20px; }
+        
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        
+        .product-item { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); text-align: center; transition: 0.3s; }
+        .product-item:hover { transform: translateY(-5px); }
+        
+        .img-placeholder { height: 160px; border-radius: 8px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: white; }
+        
+        .price { font-size: 1.4rem; font-weight: bold; color: #28a745; margin: 10px 0; }
+        
+        .buy-btn { display: block; background: #25D366; color: white; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; border: none; width: 100%; font-size: 1rem; }
+        
+        .footer { text-align: center; padding: 20px; font-size: 0.8rem; color: #777; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>PREMIUM WEARS</h1>
+        <p>Quality Polo, Jeans & Shorts</p>
+    </div>
+
+    <div class="container">
+        <div class="product-grid">
+            
+            <div class="product-item">
+                <div class="img-placeholder" style="background: #0044cc;">POLO IMAGE</div>
+                <h3>Designer Polo</h3>
+                <p class="price">7,500 CFA</p>
+                <button class="buy-btn" onclick="sendOrder('Polo Shirt', '7,500 CFA')">Order on WhatsApp</button>
+            </div>
+            
+            <div class="product-item">
+                <div class="img-placeholder" style="background: #2e7d32;">JEANS IMAGE</div>
+                <h3>Quality Jeans</h3>
+                <p class="price">12,000 CFA</p>
+                <button class="buy-btn" onclick="sendOrder('Denim Jeans', '12,000 CFA')">Order on WhatsApp</button>
+            </div>
+
+            <div class="product-item">
+                <div class="img-placeholder" style="background: #ef6c00;">SHORTS IMAGE</div>
+                <h3>Short Nickers</h3>
+                <p class="price">5,000 CFA</p>
+                <button class="buy-btn" onclick="sendOrder('Short Nickers', '5,000 CFA')">Order on WhatsApp</button>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Designed by Godwin (300L Software Engineer)</p>
+    </div>
+
+    <script>
+        function sendOrder(itemName, itemPrice) {
+            // This JavaScript automatically formats the WhatsApp message
+            const myNumber = "229XXXXXXXX"; // Replace with your number
+            const message = "Hello! I am interested in buying the *" + itemName + "* priced at " + itemPrice + ". Please let me know how to pay.";
+            
+            // Encode the message for the URL
+            const whatsappUrl = "https://wa.me/" +2290159329664 + "?text=" + encodeURIComponent(message);
+            
+            // Open WhatsApp in a new tab
+            window.location.href = whatsappUrl;
+        }
+    </script>
+
+</body>
+</html>
